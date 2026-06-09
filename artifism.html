@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Artifism - Admin Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+            background: #f5f5f7;
+            color: #333;
+        }
+
+        .container {
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* SIDEBAR */
+        .sidebar {
+            width: 280px;
+            background: #1e1e2d;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+            border-right: 1px solid #2a2a3d;
+        }
+
+        .sidebar-header {
+            padding: 20px;
+            border-bottom: 1px solid #2a2a3d;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex: 1;
+            font-weight: 700;
+            font-size: 18px;
+        }
+
+        .logo-icon {
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .hamburger {
+            width: 24px;
+            height: 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .hamburger span {
+            width: 100%;
+            height: 2px;
+            background: white;
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+
+        .hamburger:hover span {
+            background: #f7931e;
+        }
+
+        /* Navigation */
+        .sidebar-nav {
+            flex: 1;
+            padding: 20px 0;
+            overflow-y: auto;
+        }
+
+        .nav-item {
+            padding: 12px 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            color: #999;
+            font-size: 14px;
+            user-select: none;
+        }
+
+        .nav-item:hover {
+            background: rgba(255, 255, 255, 0.05);
+            color: white;
+        }
+
+        .nav-item.active {
+            background: rgba(247, 147, 30, 0.2);
+            color: #f7931e;
+            font-weight: 600;
+            border-left: 3px solid #f7931e;
+            padding-left: 17px;
+        }
+
+        .nav-item-label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex: 1;
+        }
+
+        .nav-item-icon {
+            width: 16px;
+            height: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+        }
+
+        .nav-item-chevron {
+            width: 16px;
+            height: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            transition: transform 0.3s ease;
+        }
+
+        .nav-item:hover .nav-item-chevron {
+            transform: translateX(4px);
+            color: #f7931e;
+        }
+
+        /* MAIN CONTENT */
+        .main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background: white;
+        }
+
+        /* TOP BAR */
+        .topbar {
+            height: 60px;
+            background: white;
+            border-bottom: 1px solid #e0e0e0;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding: 0 30px;
+            gap: 30px;
+        }
+
+        .topbar-links {
+            display: flex;
+            gap: 25px;
+            align-items: center;
+            margin-right: auto;
+        }
+
+        .topbar-link {
+            color: #666;
+            font-size: 13px;
+            text-decoration: none;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .topbar-link:hover {
+            color: #f7931e;
+        }
+
+        .topbar-controls {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .topbar-icon {
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: #666;
+            font-size: 16px;
+            transition: color 0.3s ease;
+        }
+
+        .topbar-icon:hover {
+            color: #f7931e;
+        }
+
+        .language-selector {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 12px;
+            background: #f5f5f7;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+            color: #666;
+            transition: all 0.3s ease;
+        }
+
+        .language-selector:hover {
+            background: #e0e0e0;
+            color: #f7931e;
+        }
+
+        .language-flag {
+            width: 18px;
+            height: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .dropdown-btn {
+            padding: 8px 16px;
+            background: #f5f5f7;
+            border: 1px solid #e0e0e0;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+            color: #666;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 500;
+        }
+
+        .dropdown-btn:hover {
+            background: #e0e0e0;
+            color: #f7931e;
+            border-color: #f7931e;
+        }
+
+        /* CONTENT AREA */
+        .content {
+            flex: 1;
+            padding: 30px;
+            overflow-y: auto;
+        }
+
+        .content-header {
+            margin-bottom: 30px;
+        }
+
+        .content-header h1 {
+            font-size: 28px;
+            color: #1e1e2d;
+            margin-bottom: 5px;
+            font-weight: 700;
+        }
+
+        .content-header p {
+            color: #999;
+            font-size: 14px;
+        }
+
+        /* STATS GRID */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+
+        .stat-card {
+            background: white;
+            border: 1px solid #f0f0f0;
+            border-radius: 12px;
+            padding: 24px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card:hover {
+            border-color: #f7931e;
+            box-shadow: 0 4px 16px rgba(247, 147, 30, 0.1);
+            transform: translateY(-4px);
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 80px;
+            height: 80px;
+            background: rgba(247, 147, 30, 0.05);
+            border-radius: 50%;
+            transform: translate(20px, -20px);
+        }
+
+        .stat-card-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .stat-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: white;
+            box-shadow: 0 4px 12px rgba(247, 147, 30, 0.3);
+        }
+
+        .stat-badge {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            padding: 4px 8px;
+            background: #ffe0e0;
+            color: #d32f2f;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .stat-badge.positive {
+            background: #e0f2e0;
+            color: #2e7d32;
+        }
+
+        .stat-value {
+            font-size: 36px;
+            font-weight: 700;
+            color: #1e1e2d;
+            margin-bottom: 8px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: #999;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: 600;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 1200px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                height: auto;
+                max-height: 400px;
+            }
+
+            .main {
+                height: auto;
+                flex: 1;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .topbar {
+                flex-wrap: wrap;
+                padding: 12px 20px;
+                gap: 15px;
+            }
+
+            .topbar-links {
+                margin-right: 0;
+                order: 3;
+                width: 100%;
+            }
+
+            .content {
+                padding: 20px;
+            }
+        }
+
+        /* SCROLLBAR */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #d0d0d0;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #b0b0b0;
+        }
+
+        .sidebar::-webkit-scrollbar-thumb {
+            background: #3a3a4d;
+        }
+
+        .sidebar::-webkit-scrollbar-thumb:hover {
+            background: #4a4a5d;
+        }
+
+        /* ANIMATIONS */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .stat-card {
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+
+        .stat-card:nth-child(1) { animation-delay: 0.05s; }
+        .stat-card:nth-child(2) { animation-delay: 0.1s; }
+        .stat-card:nth-child(3) { animation-delay: 0.15s; }
+        .stat-card:nth-child(4) { animation-delay: 0.2s; }
+        .stat-card:nth-child(5) { animation-delay: 0.25s; }
+        .stat-card:nth-child(6) { animation-delay: 0.3s; }
+        .stat-card:nth-child(7) { animation-delay: 0.35s; }
+        .stat-card:nth-child(8) { animation-delay: 0.4s; }
+        .stat-card:nth-child(9) { animation-delay: 0.45s; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <div class="logo-icon">🔥</div>
+                    <span>Artifism</span>
+                </div>
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <div class="nav-item active" onclick="setActive(this)">
+                    <div class="nav-item-label">
+                        <div class="nav-item-icon">📊</div>
+                        <span>Dashboard</span>
+                    </div>
+                    <div class="nav-item-chevron">›</div>
+                </div>
+                <div class="nav-item" onclick="setActive(this)">
+                    <div class="nav-item-label">
+                        <div class="nav-item-icon">👥</div>
+                        <span>Personnel</span>
+                    </div>
+                    <div class="nav-item-chevron">›</div>
+                </div>
+                <div class="nav-item" onclick="setActive(this)">
+                    <div class="nav-item-label">
+                        <div class="nav-item-icon">📋</div>
+                        <span>Use Case Templates</span>
+                    </div>
+                    <div class="nav-item-chevron">›</div>
+                </div>
+                <div class="nav-item" onclick="setActive(this)">
+                    <div class="nav-item-label">
+                        <div class="nav-item-icon">💬</div>
+                        <span>Chat Templates</span>
+                    </div>
+                    <div class="nav-item-chevron">›</div>
+                </div>
+                <div class="nav-item" onclick="setActive(this)">
+                    <div class="nav-item-label">
+                        <div class="nav-item-icon">⚡</div>
+                        <span>AI Features</span>
+                    </div>
+                    <div class="nav-item-chevron">›</div>
+                </div>
+                <div class="nav-item" onclick="setActive(this)">
+                    <div class="nav-item-label">
+                        <div class="nav-item-icon">🤖</div>
+                        <span>AI Characters</span>
+                    </div>
+                    <div class="nav-item-chevron">›</div>
+                </div>
+                <div class="nav-item" onclick="setActive(this)">
+                    <div class="nav-item-label">
+                        <div class="nav-item-icon">📝</div>
+                        <span>Blogs</span>
+                    </div>
+                    <div class="nav-item-chevron">›</div>
+                </div>
+                <div class="nav-item" onclick="setActive(this)">
+                    <div class="nav-item-label">
+                        <div class="nav-item-icon">🔔</div>
+                        <span>Subscriptions</span>
+                    </div>
+                    <div class="nav-item-chevron">›</div>
+                </div>
+                <div class="nav-item" onclick="setActive(this)">
+                    <div class="nav-item-label">
+                        <div class="nav-item-icon">📢</div>
+                        <span>Marketing</span>
+                    </div>
+                    <div class="nav-item-chevron">›</div>
+                </div>
+                <div class="nav-item" onclick="setActive(this)">
+                    <div class="nav-item-label">
+                        <div class="nav-item-icon">🍔</div>
+                        <span>Menus</span>
+                    </div>
+                    <div class="nav-item-chevron">›</div>
+                </div>
+                <div class="nav-item" onclick="setActive(this)">
+                    <div class="nav-item-label">
+                        <div class="nav-item-icon">🔧</div>
+                        <span>Website Setup</span>
+                    </div>
+                    <div class="nav-item-chevron">›</div>
+                </div>
+                <div class="nav-item" onclick="setActive(this)">
+                    <div class="nav-item-label">
+                        <div class="nav-item-icon">🖼️</div>
+                        <span>Media Manager</span>
+                    </div>
+                    <div class="nav-item-chevron">›</div>
+                </div>
+                <div class="nav-item" onclick="setActive(this)">
+                    <div class="nav-item-label">
+                        <div class="nav-item-icon">🎫</div>
+                        <span>Support Tickets</span>
+                    </div>
+                    <div class="nav-item-chevron">›</div>
+                </div>
+                <div class="nav-item" onclick="setActive(this)">
+                    <div class="nav-item-label">
+                        <div class="nav-item-icon">⚙️</div>
+                        <span>Configurations</span>
+                    </div>
+                    <div class="nav-item-chevron">›</div>
+                </div>
+                <div class="nav-item" onclick="setActive(this)">
+                    <div class="nav-item-label">
+                        <div class="nav-item-icon">🛠️</div>
+                        <span>Tools</span>
+                    </div>
+                    <div class="nav-item-chevron">›</div>
+                </div>
+                <div class="nav-item" onclick="setActive(this)">
+                    <div class="nav-item-label">
+                        <div class="nav-item-icon">📊</div>
+                        <span>Reports</span>
+                    </div>
+                    <div class="nav-item-chevron">›</div>
+                </div>
+                <div class="nav-item" onclick="setActive(this)">
+                    <div class="nav-item-label">
+                        <div class="nav-item-icon">🔌</div>
+                        <span>Addon Manager</span>
+                    </div>
+                    <div class="nav-item-chevron">›</div>
+                </div>
+            </nav>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="main">
+            <!-- TOP BAR -->
+            <header class="topbar">
+                <div class="topbar-links">
+                    <a class="topbar-link" href="#" onclick="return false">Visit Site</a>
+                    <a class="topbar-link" href="#" onclick="return false">Customer Panel</a>
+                    <a class="topbar-link" href="#" onclick="return false">Quick Links</a>
+                </div>
+
+                <div class="topbar-controls">
+                    <div class="language-selector">
+                        <div class="language-flag">🇬🇧</div>
+                        <span>EN</span>
+                    </div>
+                    <div class="topbar-icon" title="Settings">⚙️</div>
+                    <button class="dropdown-btn">
+                        <span>Dashboard Option</span>
+                        <span>▼</span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- CONTENT -->
+            <div class="content">
+                <div class="content-header">
+                    <h1>Dashboard</h1>
+                    <p>Welcome to your admin dashboard</p>
+                </div>
+
+                <!-- STATS GRID -->
+                <div class="stats-grid">
+                    <!-- Users -->
+                    <div class="stat-card">
+                        <div class="stat-card-header">
+                            <div class="stat-icon">👥</div>
+                            <div class="stat-badge">
+                                <span>↘</span>
+                                <span>-100%</span>
+                            </div>
+                        </div>
+                        <div class="stat-value">0</div>
+                        <div class="stat-label">Users (Last 30 Days)</div>
+                    </div>
+
+                    <!-- Subscriptions -->
+                    <div class="stat-card">
+                        <div class="stat-card-header">
+                            <div class="stat-icon">🔔</div>
+                        </div>
+                        <div class="stat-value">0</div>
+                        <div class="stat-label">Subscriptions (Last 30 Days)</div>
+                    </div>
+
+                    <!-- Total Income -->
+                    <div class="stat-card">
+                        <div class="stat-card-header">
+                            <div class="stat-icon">💰</div>
+                        </div>
+                        <div class="stat-value">$0</div>
+                        <div class="stat-label">Total Income (Last 30 Days)</div>
+                    </div>
+
+                    <!-- Generated Codes -->
+                    <div class="stat-card">
+                        <div class="stat-card-header">
+                            <div class="stat-icon">💻</div>
+                        </div>
+                        <div class="stat-value">0</div>
+                        <div class="stat-label">Generated Codes (Last 30 Days)</div>
+                    </div>
+
+                    <!-- Generated Documents -->
+                    <div class="stat-card">
+                        <div class="stat-card-header">
+                            <div class="stat-icon">📄</div>
+                        </div>
+                        <div class="stat-value">0</div>
+                        <div class="stat-label">Generated Documents (Last 30 Days)</div>
+                    </div>
+
+                    <!-- Generated Images -->
+                    <div class="stat-card">
+                        <div class="stat-card-header">
+                            <div class="stat-icon">🖼️</div>
+                        </div>
+                        <div class="stat-value">0</div>
+                        <div class="stat-label">Generated Images (Last 30 Days)</div>
+                    </div>
+
+                    <!-- Generated Words -->
+                    <div class="stat-card">
+                        <div class="stat-card-header">
+                            <div class="stat-icon">📝</div>
+                        </div>
+                        <div class="stat-value">0</div>
+                        <div class="stat-label">Generated Words (Last 30 Days)</div>
+                    </div>
+
+                    <!-- Transactions -->
+                    <div class="stat-card">
+                        <div class="stat-card-header">
+                            <div class="stat-icon">💳</div>
+                        </div>
+                        <div class="stat-value">0</div>
+                        <div class="stat-label">Transactions (Last 30 Days)</div>
+                    </div>
+
+                    <!-- Total Chat Generated -->
+                    <div class="stat-card">
+                        <div class="stat-card-header">
+                            <div class="stat-icon">💬</div>
+                        </div>
+                        <div class="stat-value">0</div>
+                        <div class="stat-label">Total Chat Generated (Last 30 Days)</div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        function setActive(element) {
+            // Remove active class from all nav items
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            // Add active class to clicked item
+            element.classList.add('active');
+        }
+
+        // Hamburger menu toggle
+        document.querySelector('.hamburger').addEventListener('click', function(e) {
+            e.stopPropagation();
+            const sidebar = document.querySelector('.sidebar');
+            sidebar.style.display = sidebar.style.display === 'none' ? 'flex' : 'none';
+        });
+
+        // Close sidebar on mobile when clicking a nav item
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.addEventListener('click', function() {
+                if (window.innerWidth < 768) {
+                    document.querySelector('.sidebar').style.display = 'none';
+                }
+            });
+        });
+
+        // Dropdown menu
+        document.querySelector('.dropdown-btn').addEventListener('click', function() {
+            this.style.background = '#e0e0e0';
+            setTimeout(() => {
+                this.style.background = '#f5f5f7';
+            }, 200);
+        });
+    </script>
+</body>
+</html>

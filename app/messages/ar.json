@@ -1,0 +1,145 @@
+{
+    "HomePage": {
+        "heroTitle": "LegalAI",
+        "heroDescription": "An intelligent legal platform combining advanced legal analysis, precise drafting, and visual representation of facts",
+        "heroWords": [
+            "Legal Analysis",
+            "Document Drafting",
+            "Visual Facts",
+            "AI-Powered"
+        ],
+        "startNow": "Get Started",
+        "trustedBy": "Trusted by leading legal teams",
+        "whoWeAre": "Who We Are",
+        "acceleratingMastery": "Accelerating Your",
+        "masteryHighlight": "Legal Mastery",
+        "missionIntro": "We combine cutting-edge AI technology with deep legal expertise to transform how legal professionals work.",
+        "missionDetail": "Our platform streamlines complex legal processes, provides intelligent insights, and delivers powerful tools that help you achieve better outcomes faster.",
+        "ourMission": "Our Mission",
+        "ourMissionText": "To democratize access to advanced legal technology and empower legal professionals worldwide.",
+        "ourApproach": "Our Approach",
+        "ourApproachText": "We build intuitive, powerful tools that leverage the latest in AI and machine learning.",
+        "clientsServed": "Clients Served",
+        "successRate": "Success Rate",
+        "moreAboutUs": "More About Us",
+        "collaborating": "Collaborating for excellence",
+        "servicesTitle": "Our Services",
+        "servicesSubtitle": "Comprehensive legal solutions powered by artificial intelligence",
+        "learnMore": "Learn More",
+        "ctaTitle": "Ready to Transform Your Legal Practice?",
+        "ctaSubtitle": "Join hundreds of legal professionals already using LegalAI to achieve better outcomes.",
+        "getStarted": "Get Started Free",
+        "exploreServices": "Explore Services"
+    },
+    "Header": {
+        "home": "Home",
+        "about": "About",
+        "services": "Services",
+        "blog": "Blog",
+        "contact": "Contact"
+    },
+    "Services": {
+        "aiChat": {
+            "label": "AI Chat",
+            "title": "AI-Powered Legal Chat",
+            "description": "Get instant answers to legal questions with our advanced AI chatbot. Trained on vast legal databases, it provides accurate, context-aware responses.",
+            "features": [
+                "24/7 availability for urgent legal queries",
+                "Context-aware responses based on your case",
+                "Multi-jurisdictional legal knowledge",
+                "Secure and confidential conversations"
+            ]
+        },
+        "legalModel": {
+            "label": "Legal Model",
+            "title": "Advanced Legal Models",
+            "description": "Leverage sophisticated legal models trained on millions of documents to predict outcomes, assess risks, and identify winning strategies.",
+            "features": [
+                "Predictive analytics for case outcomes",
+                "Risk assessment and mitigation strategies",
+                "Pattern recognition across case law",
+                "Strategic recommendations based on precedent"
+            ]
+        },
+        "documentAnalysis": {
+            "label": "Document Analysis",
+            "title": "Intelligent Document Analysis",
+            "description": "Automatically analyze legal documents with AI-powered insights. Extract key information, identify risks, and ensure compliance.",
+            "features": [
+                "Automated contract review and analysis",
+                "Risk identification and mitigation",
+                "Compliance checking across jurisdictions",
+                "Key clause extraction and summarization"
+            ]
+        },
+        "visualFacts": {
+            "label": "Visual Facts",
+            "title": "Visual Fact Representation",
+            "description": "Transform complex legal information into clear, compelling visual presentations. Perfect for client communication and courtroom presentations.",
+            "features": [
+                "Interactive timeline creation",
+                "Visual evidence mapping",
+                "Infographic generation for complex cases",
+                "Courtroom presentation tools"
+            ]
+        },
+        "security": {
+            "label": "Security",
+            "title": "Enterprise-Grade Security",
+            "description": "Your data is protected with bank-level security. We implement the highest standards of encryption and compliance to ensure your information remains confidential.",
+            "features": [
+                "End-to-end encryption for all data",
+                "SOC 2 Type II compliance",
+                "Role-based access control",
+                "Regular security audits and penetration testing"
+            ]
+        }
+    },
+    "Auth": {
+        "loginTitle": "Sign in to your account",
+        "loginSubtitle": "Welcome back! Please enter your details.",
+        "registerTitle": "Create your account",
+        "registerSubtitle": "Join LegalAI today and get started with your legal journey.",
+        "email": "Email address",
+        "emailPlaceholder": "Enter your email",
+        "password": "Password",
+        "passwordPlaceholder": "Enter your password",
+        "confirmPassword": "Confirm password",
+        "confirmPasswordPlaceholder": "Confirm your password",
+        "firstName": "First name",
+        "firstNamePlaceholder": "Enter your first name",
+        "lastName": "Last name",
+        "lastNamePlaceholder": "Enter your last name",
+        "signIn": "Sign in",
+        "signUp": "Sign up",
+        "signingIn": "Signing in...",
+        "creatingAccount": "Creating account...",
+        "createAccount": "Create account",
+        "noAccount": "Don't have an account?",
+        "haveAccount": "Already have an account?",
+        "logout": "Logout",
+        "passwordMismatch": "Passwords do not match",
+        "passwordTooShort": "Password must be at least 8 characters"
+    },
+    "Dashboard": {
+        "home": "Home",
+        "legalAI": "Legal AI",
+        "documents": "Documents",
+        "profile": "Profile",
+        "settings": "Settings",
+        "welcome": "Welcome back",
+        "totalChats": "Total Chats",
+        "documents": "Documents",
+        "credits": "Credits",
+        "tickets": "Tickets",
+        "aiChatDescription": "Chat with our AI-powered legal assistant for instant answers to your legal questions.",
+        "typeMessage": "Type your message...",
+        "thinking": "AI is thinking...",
+        "startConversation": "Start a conversation with the AI assistant",
+        "chatError": "Sorry, I encountered an error. Please try again.",
+        "documentsComingSoon": "Document management coming soon",
+        "profileComingSoon": "Profile management coming soon",
+        "settingsComingSoon": "Settings page coming soon",
+        "logout": "Logout"
+    }
+}
