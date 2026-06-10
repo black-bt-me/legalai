@@ -60,8 +60,7 @@ class ApiClient {
   }
 
   async logout(): Promise<void> {
-    const response = await this.axiosInstance.post<string>('/api/v1/auth/logout');
-    return response.data;
+    await this.axiosInstance.post<string>('/api/v1/auth/logout');
   }
 
   async forgotPassword(data: ForgotPasswordRequest): Promise<string> {

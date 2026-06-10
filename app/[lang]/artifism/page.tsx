@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from 'react';
+import { useRouter, usePathname } from 'next/navigation';
 import {
   LayoutDashboard,
   Users,
@@ -44,13 +45,54 @@ import {
 } from 'lucide-react';
 
 export default function ArtifismPage() {
+  const router = useRouter();
+  const pathname = usePathname();
   const [activeNav, setActiveNav] = useState(0);
   const [activeSubNav, setActiveSubNav] = useState<string | null>(null);
   const [activeView, setActiveView] = useState<'dashboard' | 'add-user' | 'all-users'>('dashboard');
   
   const [sidebarExpanded, setSidebarExpanded] = useState(true);
   const [sidebarOpen, setSidebarOpen] = useState(false);
-  const [expandedNav, setExpandedNav] = useState<number | null>(1); // default expand Personnel
+  const [expandedNav, setExpandedNav] = useState<number | null>(() => {
+    if (pathname.includes('/artifism/activity')) return 1;
+    if (pathname.includes('/artifism/use-cases') || pathname.includes('/artifism/use-case-categories')) return 2;
+    if (pathname.includes('/artifism/chat-categories') || pathname.includes('/artifism/chat-assistants')) return 3;
+    if (
+      pathname.includes('/artifism/content') ||
+      pathname.includes('/artifism/image') ||
+      pathname.includes('/artifism/code') ||
+      pathname.includes('/artifism/voiceover') ||
+      pathname.includes('/artifism/speech') ||
+      pathname.includes('/artifism/long-article') ||
+      pathname.includes('/artifism/ai-chatbot') ||
+      pathname.includes('/artifism/image-to-video') ||
+      pathname.includes('/artifism/text-to-video') ||
+      pathname.includes('/artifism/ai-persona') ||
+      pathname.includes('/artifism/ai-product-photography') ||
+      pathname.includes('/artifism/ai-avatar')
+    ) return 4;
+    if (
+      pathname.includes('/artifism/voice-verse') ||
+      pathname.includes('/artifism/avatars') ||
+      pathname.includes('/artifism/avatar-voices') ||
+      pathname.includes('/artifism/product-backgrounds')
+    ) return 5;
+    if (pathname.includes('/artifism/blog')) return 6;
+    if (
+      pathname.includes('/artifism/packages') ||
+      pathname.includes('/artifism/credits') ||
+      pathname.includes('/artifism/package-subscriptions') ||
+      pathname.includes('/artifism/payments') ||
+      pathname.includes('/artifism/subscriptions/settings')
+    ) return 7;
+    if (
+      pathname.includes('/artifism/coupons') ||
+      pathname.includes('/artifism/coupon/setting') ||
+      pathname.includes('/artifism/coupon-redeems') ||
+      pathname.includes('/artifism/subscribers')
+    ) return 8;
+    return 1;
+  });
   const [isMobile, setIsMobile] = useState(false);
 
   const [users, setUsers] = useState([
@@ -97,15 +139,56 @@ export default function ArtifismPage() {
   }, [notification]);
 
   const navItems = [
-    { label: 'Dashboard', icon: LayoutDashboard },
-    { label: 'Personnel', icon: Users, hasChildren: true, children: ['Add User', 'All Users', 'Login Activities'] },
+    { label: 'Dashboard', icon: LayoutDashboard, href: '/en/artifism' },
+    { label: 'Personnel', icon: Users, hasChildren: true, children: [
+      { label: 'Users Activity', href: '/en/artifism/activity' },
+      { label: 'Add User' },
+      { label: 'All Users' }
+    ]},
     { label: 'Use Case Templates', icon: ClipboardList, hasChildren: true },
-    { label: 'Chat Templates', icon: MessageSquare, hasChildren: true, children: ['Chat Categories', 'Chat Assistants'] },
-    { label: 'AI Features', icon: Cpu, hasChildren: true },
-    { label: 'AI Characters', icon: Smile, hasChildren: true },
-    { label: 'Blogs', icon: Newspaper, hasChildren: true },
-    { label: 'Subscriptions', icon: Bell, hasChildren: true },
-    { label: 'Marketing', icon: Megaphone, hasChildren: true },
+    { label: 'Chat Templates', icon: MessageSquare, hasChildren: true, children: [
+      { label: 'Chat Categories', href: '/en/artifism/chat-categories' },
+      { label: 'Chat Assistants', href: '/en/artifism/chat-assistants' }
+    ]},
+    { label: 'AI Features', icon: Cpu, hasChildren: true, children: [
+      { label: 'Content', href: '/en/artifism/content' },
+      { label: 'Image', href: '/en/artifism/image' },
+      { label: 'Code', href: '/en/artifism/code' },
+      { label: 'Voiceover', href: '/en/artifism/voiceover' },
+      { label: 'Speech', href: '/en/artifism/speech' },
+      { label: 'Long Article', href: '/en/artifism/long-article' },
+      { label: 'AI Chatbot', href: '/en/artifism/ai-chatbot' },
+      { label: 'Image To Video', href: '/en/artifism/image-to-video' },
+      { label: 'Text To Video', href: '/en/artifism/text-to-video' },
+      { label: 'AI Persona', href: '/en/artifism/ai-persona' },
+      { label: 'AI Product Photography', href: '/en/artifism/ai-product-photography' },
+      { label: 'AI Avatar', href: '/en/artifism/ai-avatar' }
+    ]},
+    { label: 'AI Characters', icon: Smile, hasChildren: true, children: [
+      { label: 'Voice Verse', href: '/en/artifism/voice-verse' },
+      { label: 'Avatars', href: '/en/artifism/avatars' },
+      { label: 'Avatar Voices', href: '/en/artifism/avatar-voices' },
+      { label: 'Product Backgrounds', href: '/en/artifism/product-backgrounds' }
+    ]},
+    { label: 'Blogs', icon: Newspaper, hasChildren: true, children: [
+      { label: 'Add Post', href: '/en/artifism/blog/create' },
+      { label: 'All Posts', href: '/en/artifism/blog' },
+      { label: 'Categories', href: '/en/artifism/blog/category' }
+    ]},
+    { label: 'Subscriptions', icon: Bell, hasChildren: true, children: [
+      { label: 'Plan', href: '/en/artifism/packages' },
+      { label: 'Credit', href: '/en/artifism/credits' },
+      { label: 'Subscription', href: '/en/artifism/package-subscriptions' },
+      { label: 'Payments', href: '/en/artifism/payments' },
+      { label: 'Settings', href: '/en/artifism/subscriptions/settings' }
+    ]},
+    { label: 'Marketing', icon: Megaphone, hasChildren: true, children: [
+      { label: 'Coupons', href: '/en/artifism/coupons' },
+      { label: 'Add Coupon', href: '/en/artifism/coupons/create' },
+      { label: 'Coupon Settings', href: '/en/artifism/coupon/setting' },
+      { label: 'Coupon Redeems', href: '/en/artifism/coupon-redeems' },
+      { label: 'Subscribers', href: '/en/artifism/subscribers' }
+    ]},
     { label: 'Menus', icon: Menu, hasChildren: true },
     { label: 'Website Setup', icon: Globe, hasChildren: true },
     { label: 'Media Manager', icon: FolderOpen },
@@ -133,10 +216,13 @@ export default function ArtifismPage() {
     if (!sidebarExpanded) {
       setSidebarExpanded(true);
     }
-    if (navItems[idx].hasChildren) {
+    const item = navItems[idx];
+    if (item.hasChildren) {
       setExpandedNav(expandedNav === idx ? null : idx);
     } else {
-      if (idx === 0) {
+      if (item.href) {
+        router.push(item.href);
+      } else if (idx === 0) {
         setActiveView('dashboard');
         setActiveSubNav(null);
       }
@@ -844,18 +930,24 @@ export default function ArtifismPage() {
                   </div>
                   {item.children && isItemExpanded && sidebarExpanded && (
                     <div className="nav-children">
-                      {item.children.map((child, cidx) => {
-                        const isChildActive = activeSubNav === child;
+                      {item.children.map((child: any, cidx: number) => {
+                        const isChildActive = activeSubNav === child.label;
+                        const childLabel = typeof child === 'string' ? child : child.label;
                         return (
                           <div
                             key={cidx}
                             className={`nav-child ${isChildActive ? 'active' : ''}`}
                             onClick={(e) => {
                               e.stopPropagation();
-                              handleSubNavClick(child);
+                              if (typeof child === 'object' && child.href) {
+                                router.push(child.href);
+                              } else {
+                                handleSubNavClick(childLabel);
+                              }
                             }}
+                            style={{ cursor: 'pointer' }}
                           >
-                            {child}
+                            {childLabel}
                           </div>
                         );
                       })}
